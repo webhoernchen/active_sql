@@ -383,7 +383,8 @@ module ActiveSql
       column = klass.columns_hash[column_name]
       order = sort ? " #{sort}" : ''
 
-      table_column_for_group_concat = if column.text?
+      # What Column#text? meant until Rails 4.1, which removed it.
+      table_column_for_group_concat = if [:string, :text].include?(column.type)
         "LPAD(#{table_column}, #{column.limit}, ' ')"
       else
         table_column

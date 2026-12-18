@@ -1,0 +1,14 @@
+active_sql_db_login: &active_sql_db_login
+  adapter: mysql2
+  username: <%= ENV.fetch('ACTIVE_SQL_DB_USER', 'root') %>
+  password: <%= ENV['ACTIVE_SQL_DB_PASSWORD'] %>
+  host: <%= ENV.fetch('ACTIVE_SQL_DB_HOST', 'localhost') %>
+  encoding: utf8mb4
+
+development:
+  <<: *active_sql_db_login
+  database: active_sql_development
+
+test:
+  <<: *active_sql_db_login
+  database: active_sql_test

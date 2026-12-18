@@ -46,8 +46,9 @@ You can find more examples, condition and sort methods in the specific classes:
 Tested with:
 ------------
 
-* Rails 2.3.15
-* Rails 3.0.19
+* Rails 7.2 and 8.1, Ruby 3.4, MySQL/MariaDB (test_apps/, run by script/run_tests.sh)
+
+Rails 2.3 to 7.1 are no longer supported. The last version for them is the tag `legacy`.
 
 
 Thats all!

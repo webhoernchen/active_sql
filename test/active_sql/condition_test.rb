@@ -999,5 +999,57 @@ class ActiveSql::ConditionTest < ActiveSupport::TestCase
         assert !subject.include?(@organisation_without_employees)
       end
     end
+
+    context "for a Rails scope" do
+      setup do
+        @organisation_with_employee__max = FactoryGirl.create :active_sql_organisation
+        @organisation_with_employee__hans = FactoryGirl.create :active_sql_organisation
+
+        FactoryGirl.create :active_sql_person, :last_name => 'Mustermann', :first_name => 'Max',
+          :active_sql_organisation => @organisation_with_employee__max
+
+        FactoryGirl.create :active_sql_person, :last_name => 'Mustermann', :first_name => 'Hans',
+          :active_sql_organisation => @organisation_with_employee__hans
+      end
+
+      context "with a value for a '?' beside a nil in a hash" do
+        # One '?' in the SQL and one value in where_values_hash: the counts match, but the
+        # hash's nil is not the value of the '?'.
+        subject do
+          scope = ActiveSqlPerson.where(:birthday => nil).where('active_sql_people.first_name = ?', 'Max')
+
+          ActiveSqlOrganisation.by_active_sql_condition_scope do |organisation|
+            organisation.employees.by_scope scope
+          end
+        end
+
+        should "find organisation_with_employee__max" do
+          assert subject.include? @organisation_with_employee__max
+        end
+
+        should "not find organisation_with_employee__hans" do
+          assert !subject.include?(@organisation_with_employee__hans)
+        end
+      end
+
+      context "with an order" do
+        # A '?' and no hash: the order must not become part of the condition.
+        subject do
+          scope = ActiveSqlPerson.where('active_sql_people.first_name = ?', 'Max').order(:last_name)
+
+          ActiveSqlOrganisation.by_active_sql_condition_scope do |organisation|
+            organisation.employees.by_scope scope
+          end
+        end
+
+        should "find organisation_with_employee__max" do
+          assert subject.include? @organisation_with_employee__max
+        end
+
+        should "not find organisation_with_employee__hans" do
+          assert !subject.include?(@organisation_with_employee__hans)
+        end
+      end
+    end
   end
 end
