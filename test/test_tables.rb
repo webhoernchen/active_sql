@@ -54,7 +54,8 @@ module TestTables
 
   def create_table(name, options={}, &block)
     ActiveRecord::Schema.define do
-      create_table name, options do |t|
+      # Keyword options: Rails 7 takes no options hash any more, and older versions take both.
+      create_table name, **options do |t|
         yield(t)
       end
     end

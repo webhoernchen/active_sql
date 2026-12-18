@@ -8,14 +8,15 @@ FactoryGirl.define  do
     person.sequence(:last_name) {|n| "Last name #{n}" }
   end
 
+  # Values in blocks: factory_bot knows no static attributes any more, factory_girl knows both.
   factory :active_sql_call_number, :class => "ActiveSqlCallNumber" do |f|
-    f.number_type 'phone'
-    f.number '123456'
+    f.number_type { 'phone' }
+    f.number { '123456' }
   end
 
   factory :active_sql_notebook, :class => "ActiveSqlNotebook" do |f|
-    f.number '123456'
-    f.name 'HP XP-DESC'
-    f.description 'bla bla blabla'
+    f.number { '123456' }
+    f.name { 'HP XP-DESC' }
+    f.description { 'bla bla blabla' }
   end
 end

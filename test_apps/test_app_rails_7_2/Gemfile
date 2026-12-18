@@ -1,0 +1,13 @@
+source 'https://rubygems.org'
+
+gem 'rails', '~> 7.2.0'
+gem 'mysql2'
+
+group :test do
+  gem 'shoulda-context'
+  gem 'mocha'
+  # factory_girl does not run on Rails 7.2; test/test_helper.rb names it FactoryGirl.
+  gem 'factory_bot'
+end
+
+gem 'active_sql', '1.0', :path => '../../'
