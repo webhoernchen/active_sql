@@ -349,9 +349,14 @@ module ActiveSql
           replacement_from = "FROM #{table_name} "
           replacement_to = 'FROM_TABLE '
 
+          # The whole name only, never the start of a longer one: quoted as Rails writes it
+          # (`people`), or bare before a column as ActiveSql writes it (people.name).
+          table = Regexp.escape(table_name)
+          table_reference = Regexp.new("([`\"])#{table}\\1|(?<![\\w.`\"$])#{table}(?=\\.)")
+
           sql = sql
             .gsub(replacement_from, replacement_to)
-            .gsub(Regexp.new("(\\`|\"|\\(|\\ )#{table_name}\\1"), '\1' + "#{quoted_table_name}" + '\1')
+            .gsub(table_reference) { $1 ? "#{$1}#{quoted_table_name}#{$1}" : quoted_table_name }
             .gsub(replacement_to, replacement_from)
         else
           by_empty_scope_or_relation
